@@ -14,7 +14,7 @@ Then hard-refresh the browser.
 
 ### "Not permitted", or the app doesn't appear on the apps screen
 
-Every action requires **write** permission on **Faker Settings**, and opening the app requires **read** permission. By default only **System Manager** has either. Give the role to the user, or grant the permissions to another role in **Role Permissions Manager**. See [Permissions](Configuration#permissions).
+Frappe Faker is meant to be used by **System Managers**. Give the user that role. Granting Faker Settings permissions to another role isn't enough on its own; see [Permissions](Configuration#permissions).
 
 ### `bench faker`: "No such command"
 
@@ -29,7 +29,7 @@ The app isn't installed in this bench's Python environment, or the bench hasn't 
 | *API Endpoint is required for Custom provider* | Set **API Endpoint** to the full URL, including `/chat/completions`. |
 | *LLM API returned 401* / *Anthropic API returned 401* | The key is wrong, revoked, or for a different provider. |
 | *… returned 404* | The model name or endpoint is wrong. Check **Model Name** against the provider's model list. For Gemini, check the API version in a custom endpoint. |
-| *… returned 429* | You've hit the provider's rate limit or run out of quota. Wait, generate fewer records per run, or raise your limit with the provider. A run with many dependencies makes up to 8 calls at once. |
+| *… returned 429* | You've hit the provider's rate limit or run out of quota. Wait, generate fewer records per run, or raise your limit with the provider. A run with many dependencies makes up to 8 calls at once, and each failed call is retried twice. |
 | *Connection refused* to `localhost:11434` | Ollama isn't reachable from the **worker**. `localhost` means the machine running the worker, not your browser. In Docker, use the host's address, for example `http://host.docker.internal:11434/v1/chat/completions`. |
 
 ## Jobs that don't start or finish
@@ -44,17 +44,17 @@ No worker is processing the **`long`** queue.
 
 ### The job finished but the page didn't update
 
-If you pressed **Esc** or reloaded the page, the page stopped watching the job, but the job kept running. Open **History** to see the run. Runs started from the UI are saved to History when the page receives the result. If the page was closed before then, the run won't be in History, but its **Faker Batch** is still in `/app/faker-batch`.
+If you pressed **Esc**, reloaded or closed the page, it stopped watching the job, but the job kept running. A run is saved to History only when the page receives its result, so **this run won't be in History**. Its records were still created, and its **Faker Batch** is in `/app/faker-batch`. Open the batch to see what was created, and roll it back with `bench --site mysite faker cleanup --batch <id>`.
 
 ### "Large batch in progress"
 
-This is a notice, not an error. The job is running, and you can close the page.
+This is a notice, not an error. The job is running and you can close the page, but the run then won't be saved to History. Use `/app/faker-batch` to find it later.
 
 ## Generation failures
 
 ### "Failed to generate valid records after 3 attempts"
 
-The model didn't return a valid JSON array three times in a row. Try these, in order:
+Each LLM call is tried three times. This message means all three attempts failed, either because the model didn't return a valid JSON array or because the provider returned an error. **The text after the colon tells you which.** If it shows an HTTP status such as 401, 404 or 429, see [Configuration errors](#configuration-errors). For invalid JSON, try these, in order:
 
 1. **Lower the count.** Large responses are the most common cause, because the reply is cut off partway through.
 2. **Use a stronger model.** Small local models often struggle with wide schemas.

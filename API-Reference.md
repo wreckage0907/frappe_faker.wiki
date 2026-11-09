@@ -60,7 +60,7 @@ Poll it with [`get_job_status`](#get_job_status).
 }
 ```
 
-`status` is one of `queued`, `started`, `finished`, `failed`, `deferred` or `not_found`. `result` is present only when the status is `finished`, and `exc` (the traceback) only when it is `failed`.
+`status` is the RQ job status, usually `queued`, `started`, `finished`, `failed` or `deferred` (and possibly `scheduled`, `stopped` or `canceled`). It is `not_found` if the job has expired or never existed. `result` is present only when the status is `finished`, and `exc` (the traceback) only when it is `failed`.
 
 ### `generate_sync`
 

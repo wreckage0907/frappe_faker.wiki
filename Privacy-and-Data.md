@@ -6,7 +6,7 @@ The only data that leaves your site is the **prompt sent to the LLM provider you
 
 Nothing is sent until someone with access to Faker Settings starts a generation, from `/faker`, the API or `bench faker`. Previewing a dependency tree (`faker plan` or **Preview dependencies**) doesn't call the LLM.
 
-Each run sends **one prompt for each DocType it generates**: the target, plus every dependency that has to be filled. If a response can't be parsed, the prompt is sent again with the parse error added, up to two more times.
+Each run sends **one prompt for each DocType it generates**: the target, plus every dependency that has to be filled. If the provider returns an error or a response that can't be parsed, the prompt is sent again, up to two more times. After a parse error, the error is added to the retried prompt.
 
 ## What a prompt contains
 

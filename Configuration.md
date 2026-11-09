@@ -11,7 +11,7 @@ All configuration is stored in **Faker Settings**, a single DocType. To open it:
 | **API Key** | For OpenAI, Anthropic and Gemini | Stored in Frappe's encrypted password store, and sent only to the endpoint you configure. Optional for Ollama and Custom: if set, it is sent as a `Bearer` token. |
 | **API Endpoint** | For Custom only | Leave this blank to use the provider's default endpoint (see the table below). |
 | **Model Name** | No | Leave this blank to use the provider's default model. |
-| **Default Count** | No | The number of records used when you don't specify one. It pre-fills the Generate form and is the default for `bench faker generate`. The default is `10`. |
+| **Default Count** | Yes (pre-filled with `10`) | The number of records used when you don't specify one. It pre-fills the Generate form and is the default for `bench faker generate`. The default is `10`. |
 
 ## Providers
 
@@ -66,13 +66,19 @@ These values are fixed in code and can't be changed in settings:
 
 ## Permissions
 
-| What | Who can do it |
-|---|---|
-| See the app on the apps screen and open `/faker` | Administrator, or anyone with **read** permission on Faker Settings |
-| Generate, preview dependency trees, roll back, view history (every API method) | Anyone with **write** permission on Faker Settings |
-| Faker Batch and Faker Run in Desk | System Manager |
+**Use Frappe Faker as a System Manager** (or as Administrator). Everything works out of the box for that role.
 
-Out of the box, these are all limited to **System Manager**. To let another role use the app, give that role read and write permission on Faker Settings in **Role Permissions Manager**.
+The app checks these permissions:
+
+| What | Permission checked |
+|---|---|
+| See the app on the apps screen and open `/faker` | **read** on Faker Settings (Administrator always passes) |
+| Call any API method | **write** on Faker Settings |
+| Save a run to History | **create** on Faker Run |
+| Roll back a batch | **write** on Faker Batch, plus **delete** on every DocType the batch created records in |
+| Search DocTypes in the picker | **read** on DocType |
+
+Only System Manager has the Faker Settings, Faker Batch and Faker Run permissions by default, and reading DocType is normally limited to System Manager too. Giving another role access to Faker Settings alone isn't enough. That role can start a generation, but History won't be saved and rollback will fail with a permission error. If you really need another role, grant it every permission in the table above in **Role Permissions Manager**.
 
 Generated records are inserted with permission checks turned off. Anyone who can generate can create records in any DocType, which is why access is limited to System Managers by default.
 

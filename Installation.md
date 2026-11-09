@@ -23,13 +23,19 @@ This command also builds the `/faker` frontend.
 bench --site mysite install-app frappe_faker
 ```
 
-Installing the app runs a migrate. The migrate builds the dependency index, and you should see a line like this:
+Then run a migrate to build the dependency index, which speeds up dependency resolution:
+
+```bash
+bench --site mysite migrate
+```
+
+You should see a line like this:
 
 ```
 Building frappe_faker dependency index... 651 doctypes indexed
 ```
 
-The count depends on which apps are installed on the site.
+The count depends on which apps are installed on the site. The app also works before this index exists; it reads DocType metadata directly instead, which is slower for large trees. The index is rebuilt on every later `bench migrate`.
 
 **3. Make sure a worker is running**
 

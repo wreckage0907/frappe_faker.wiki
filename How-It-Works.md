@@ -91,7 +91,7 @@ The response is parsed as follows:
 
 1. Markdown code fences (` ```json `) are removed.
 2. If the JSON doesn't parse but contains a valid array followed by extra text, the array is used without a retry.
-3. Otherwise the call is retried **up to twice**, with the parse error added to the prompt.
+3. Otherwise the call is retried **up to twice**, with the parse error added to the prompt. Error responses from the provider (any non-200 status) are retried twice in the same way.
 4. The `doctype` key is added to each record and each child-table row.
 
 ## 5. Insertion
@@ -137,7 +137,7 @@ See [[Batches and Rollback|Batches-and-Rollback]].
 
 ## Limitations
 
-- **Links to records generated in the same run.** Link values are collected when the run starts. If a dependency had no records before the run, the target's prompt has no real names to choose from, so the model has to guess. Optional links that don't match a real record are cleared. Required links can fail on standard insert, and fast insert doesn't check them. For important required links, generate the dependency in **its own run first**, then generate the target.
+- **Links to records generated in the same run.** Link values are collected when the run starts. If a dependency had no records before the run, the target's prompt has no real names to choose from, so the model has to guess. Optional links that don't match a real record are cleared. **Required** links aren't cleared and aren't checked on either insert path, so a record can be saved pointing at a record that doesn't exist, unless the DocType's own controller rejects it (standard insert only). For important required links, generate the dependency in **its own run first**, then generate the target.
 - **Depth.** Dependencies more than 5 levels deep aren't generated.
 - **Output size.** All of a DocType's records come from one response. Very large counts, or DocTypes with many fields and child rows, can go over the model's output limit. Anthropic responses are capped at 8,192 tokens.
 - **Dependency counts.** Dependencies always get `min(count, 5)` records, and you can't set this separately.
