@@ -5,7 +5,7 @@ You need:
 1. A **Frappe Bench** with a site on Frappe **v16**. The app declares compatibility with `>=16.0.0-dev,<17.0.0-dev` and does not install on v15 or v17.
 2. **Python 3.14**. This is not an extra requirement: Frappe v16 itself requires Python `>=3.14,<3.15`, so any working v16 bench already has it.
 3. Access to an LLM: an API key for **OpenAI**, **Anthropic** or **Gemini**, a running **Ollama** server, or any **OpenAI-compatible** endpoint.
-4. The **System Manager** role on the site, or another role you have given write access to Faker Settings. See [Permissions](Configuration#permissions).
+4. The **System Manager** role on the site. See [Permissions](Configuration#permissions).
 
 ## Install on a self-hosted bench
 

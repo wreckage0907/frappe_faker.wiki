@@ -73,7 +73,7 @@ When the job finishes, you see:
 
 - the total number of records **created** and **failed**,
 - one row per DocType with its own created and failed counts,
-- for failures, the record number and the error message (the full failed record is in the [API result](API-Reference#generation-result)),
+- for failures, the record number and the error message (a shortened copy of the failed record is in the [API result](API-Reference#generation-result)),
 - a **Rollback** button that deletes everything this run created, after a confirmation step. Once the run is rolled back, a **Rolled back** badge replaces the button.
 - **Copy summary**, which copies the per-DocType counts as plain text,
 - **Generate Again**, which takes you back to the form.
@@ -88,7 +88,7 @@ Each record is inserted inside its own savepoint, so one bad record doesn't stop
 
 **History** lists **your last 20 runs**, newest first. Each run shows its target DocType, its created and failed counts and when it ran. Click a run to open its full results, including **Rollback** if the run hasn't been rolled back yet. The rollback state is read from the batch each time, so it stays correct after a page refresh or a rollback from the CLI.
 
-History is stored per user. Other System Managers' runs don't appear in your list. **Clear history** deletes your history entries only. It does **not** delete the generated records or the batches behind them, so you can still roll back from Desk or the CLI. See [[Batches and Rollback|Batches-and-Rollback]].
+History is stored per user. Other System Managers' runs don't appear in your list. **Clear history** deletes your history entries only. It does **not** delete the generated records or the batches behind them, so you can still find the batch in Desk (`/app/faker-batch`) and roll it back with the CLI or the API. See [[Batches and Rollback|Batches-and-Rollback]].
 
 ## Settings
 

@@ -37,7 +37,7 @@ Every run is recorded as a **batch**, so you can delete everything a run created
 - Frappe **v16** (the app declares `>=16.0.0-dev,<17.0.0-dev`)
 - Python **3.14**, which Frappe v16 itself requires
 - An API key for OpenAI, Anthropic or Gemini, or a running Ollama server
-- The **System Manager** role, or write access to Faker Settings
+- The **System Manager** role (see [Permissions](Configuration#permissions))
 
 ## Roadmap
 
