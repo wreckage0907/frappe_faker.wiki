@@ -1,0 +1,1 @@
+Frappe Faker · MIT License · [Source](https://github.com/wreckage0907/frappe_faker) · [Website](https://wreckage0907.github.io/frappe_faker/) · [Privacy](https://wreckage0907.github.io/frappe_faker/privacy.html) · [Terms](https://wreckage0907.github.io/frappe_faker/terms.html) · [Support](https://github.com/wreckage0907/frappe_faker/issues)
